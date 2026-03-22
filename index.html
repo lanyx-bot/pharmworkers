@@ -1,0 +1,505 @@
+html id=“pharm_ultra_002”
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmWorkers</title>
+
+<style>
+:root {
+  --bg: #0b1220;
+  --accent: #22c55e;
+  --accent2: #06b6d4;
+  --text: #e5e7eb;
+}
+
+button {
+  margin-right: 1rem;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: black;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+#timer {
+  color: #f87171;
+  font-weight: bold;
+}
+
+canvas {
+  margin-top: 1rem;
+  background: rgba(255,255,255,0.02);
+  border-radius: 6px;
+}
+
+body {
+  margin:0;
+  font-family: system-ui;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x:hidden;
+}
+
+/* PILLS */
+.pill {
+  position: fixed;
+  width: 50px;
+  height: 20px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, var(--accent), white);
+  opacity: 0.15;
+  transition: transform 0.2s;
+}
+
+/* TERMINAL BACKGROUND */
+#terminal {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  font-family: monospace;
+  font-size: 12px;
+  color: rgba(34,197,94,0.15);
+  padding:20px;
+  pointer-events:none;
+  overflow:hidden;
+  white-space: pre-line;
+}
+
+/* AUDIO PULSE */
+.pulse {
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { text-shadow: 0 0 5px var(--accent);}
+  50% { text-shadow: 0 0 20px var(--accent);}
+  100% { text-shadow: 0 0 5px var(--accent);}
+}
+
+/* HEADER */
+header {
+  padding:1.5rem;
+  display:flex;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  background:#0b1220cc;
+}
+
+nav a {
+  margin-left:1rem;
+  color:#9ca3af;
+  text-decoration:none;
+}
+
+/* HERO */
+.hero {
+  text-align:center;
+  padding:6rem 2rem;
+}
+
+.btn {
+  background: var(--accent);
+  padding:0.7rem 1.4rem;
+  border-radius:6px;
+  color:black;
+  text-decoration:none;
+}
+
+/* SECTIONS */
+section {
+  padding:3rem 2rem;
+  max-width:900px;
+  margin:auto;
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  bottom:20px;
+  right:20px;
+  background:#111;
+  border:1px solid var(--accent);
+  padding:1rem;
+  border-radius:8px;
+  animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="terminal"></div>
+
+<!-- PILLS -->
+<div class="pill" style="top:20%; left:10%"></div>
+<div class="pill" style="top:60%; left:80%"></div>
+<div class="pill" style="top:40%; left:50%"></div>
+
+<header>
+  <h1 id="logo">PharmWorkers</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#music">Music</a>
+    <a href="#videos">Videos</a>
+    <a href="#socials">Social</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2 id="headline">Satire from the Supply Chain</h2>
+  <p>Pharma industry satire duo.</p>
+  <a class="btn" onclick="triggerAudio()">Activate System</a>
+</section>
+
+<section id="about">
+  <h3>About</h3>
+  <div class="card">
+    <p>
+      PharmWorkers is a genre-bending duo combining electronic beats, deadpan vocals, and industry jargon to create comedic yet unsettling reflections on corporate pharma life.
+    </p>
+    <br/>
+    <p>
+      From clinical trials to compliance audits, nothing is off-limits. Their music blends humor and critique—turning spreadsheets, SOPs, and regulatory chaos into unforgettable hooks.
+    </p>
+  </div>
+</section>
+
+<section id="music">
+  <h3>Music</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="pill">Single</div>
+      <h4>Placebo Effect</h4>
+      <p>A high-energy anthem about believing in results that were never statistically significant.</p>
+    </div>
+    <div class="card">
+      <div class="pill">Single</div>
+      <h4>Double Blind Love</h4>
+      <p>A romantic ballad where neither party knows what they're getting into.</p>
+    </div>
+    <div class="card">
+      <div class="pill">EP</div>
+      <h4>Phase III Trials</h4>
+      <p>Five tracks exploring burnout, compliance, and late-stage failure.</p>
+    </div>
+    <div class="card">
+      <div class="pill">Single</div>
+      <h4>Regulatory Hold</h4>
+      <p>Everything stops. The beat doesn’t.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="videos">
+  <h3>Videos</h3>
+  <iframe width="100%" height="200" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+</section>
+
+<section id="socials">
+  <h3>Social Media</h3>
+  <div class="card socials">
+    <a href="#">Instagram</a>
+    <a href="#">YouTube</a>
+    <a href="#">Spotify</a>
+    <a href="#">TikTok</a>
+  </div>
+</section>
+
+<section id="game">
+  <h3>Regulatory Review Simulator</h3>
+
+  <div class="card">
+    <p id="drugName"><strong>Drug:</strong></p>
+    <p id="drugDesc"></p>
+
+    <p id="timer">Time left: 10</p>
+
+    <br/>
+    <button onclick="approveDrug()">Approve ✅</button>
+    <button onclick="rejectDrug()">Reject ❌</button>
+
+    <p id="result" style="margin-top:1rem;"></p>
+    <p id="score"></p>
+
+    <canvas id="chart" width="300" height="150"></canvas>
+  </div>
+</section>
+
+<section id="contact">
+  <h3>Contact</h3>
+  <p>contact@pharmworkers.com</p>
+</section>
+
+<!-- SCRIPT -->
+<script>
+
+/* MOUSE PARALLAX PILLS */
+document.addEventListener("mousemove", e => {
+  document.querySelectorAll(".pill").forEach(pill => {
+    const speed = 0.02;
+    const x = (window.innerWidth / 2 - e.clientX) * speed;
+    const y = (window.innerHeight / 2 - e.clientY) * speed;
+    pill.style.transform = `translate(${x}px, ${y}px)`;
+  });
+});
+
+/* TERMINAL LOGS */
+const terminal = document.getElementById("terminal");
+const logs = [
+  "Initializing trial protocol...",
+  "Error: insufficient sample size",
+  "Submitting to FDA...",
+  "Compliance warning detected",
+  "Re-running analysis...",
+  "Placebo group outperforming treatment",
+  "Audit trail updated",
+  "WARNING: Budget exceeded",
+];
+
+setInterval(() => {
+  terminal.innerHTML += logs[Math.floor(Math.random()*logs.length)] + "\\n";
+  terminal.scrollTop = terminal.scrollHeight;
+}, 800);
+
+/* AUDIO REACTIVE (SIMULATED) */
+function triggerAudio() {
+  document.getElementById("headline").classList.add("pulse");
+}
+
+/* COMPLIANCE POPUPS */
+const warnings = [
+  "⚠️ Protocol deviation detected",
+  "⚠️ Unauthorized coffee break",
+  "⚠️ Data integrity questionable",
+  "⚠️ Missing signature on page 47",
+  "⚠️ Adverse event: morale drop"
+];
+
+setInterval(() => {
+  const popup = document.createElement("div");
+  popup.className = "popup";
+  popup.innerText = warnings[Math.floor(Math.random()*warnings.length)];
+
+  document.body.appendChild(popup);
+
+  setTimeout(()=> popup.remove(), 4000);
+}, 6000);
+
+const drugs = [
+  {
+    name: "Sleepinol XR",
+    desc: "Cures insomnia but may cause spontaneous yodeling.",
+    approve: "Approved. Yodeling becomes a global side effect.",
+    reject: "Rejected. Insomnia rates skyrocket."
+  },
+  {
+    name: "Focusafil",
+    desc: "Increases focus but removes ability to feel weekends.",
+    approve: "Approved. Productivity up. Joy eliminated.",
+    reject: "Rejected. Everyone remains distracted."
+  },
+  {
+    name: "Moodify",
+    desc: "Stabilizes mood but replaces personality with corporate jargon.",
+    approve: "Approved. Humanity becomes LinkedIn.",
+    reject: "Rejected. Emotional chaos continues."
+  },
+  {
+    name: "CardioLite",
+    desc: "Improves heart health but causes extreme love for spreadsheets.",
+    approve: "Approved. Excel usage reaches record highs.",
+    reject: "Rejected. Hearts remain at risk."
+  },
+  {
+    name: "Neurozil",
+    desc: "Improves memory but inserts ads into dreams.",
+    approve: "Approved. Dream ads become mandatory.",
+    reject: "Rejected. Memory loss continues."
+  },
+  {
+    name: "PainAway+",
+    desc: "Eliminates pain but removes ability to detect danger.",
+    approve: "Approved. Injuries increase dramatically.",
+    reject: "Rejected. Pain persists."
+  },
+  {
+    name: "ExistRx",
+    desc: "Reduces existential dread by lowering awareness.",
+    approve: "Approved. Society becomes शांत but confused.",
+    reject: "Rejected. Everyone keeps overthinking."
+  },
+  {
+    name: "Workalin",
+    desc: "Boosts productivity but prevents logging off.",
+    approve: "Approved. Workforce never leaves.",
+    reject: "Rejected. Deadlines missed globally."
+  }
+];
+
+let score = 0;
+let timer = 10;
+let timerInterval;
+let history = [];
+let gameOver = false;
+
+const ctx = document.getElementById("chart").getContext("2d");
+
+
+let currentDrug;
+
+/* TIMER */
+function startTimer() {
+  clearInterval(timerInterval);
+  timer = 10;
+
+  timerInterval = setInterval(() => {
+    timer--;
+    document.getElementById("timer").innerText = "Time left: " + timer;
+
+    if (timer <= 0) {
+      clearInterval(timerInterval);
+      autoFail();
+    }
+  }, 1000);
+}
+
+/* NEW DRUG */
+function newDrug() {
+  if (gameOver) return;
+
+  const d = drugs[Math.floor(Math.random() * drugs.length)];
+  currentDrug = d;
+
+  document.getElementById("drugName").innerHTML = "<strong>Drug:</strong> " + d.name;
+  document.getElementById("drugDesc").innerText = d.desc;
+  document.getElementById("result").innerText = "";
+
+  startTimer();
+}
+
+/* DECISIONS */
+function approveDrug() {
+  if (gameOver) return;
+  clearInterval(timerInterval);
+
+  score++;
+  history.push({drug: currentDrug.name, decision: "Approved"});
+  document.getElementById("result").innerText = currentDrug.approve;
+
+  updateScore();
+  updateChart();
+  checkEnd();
+
+  setTimeout(newDrug, 2000);
+}
+
+function rejectDrug() {
+  if (gameOver) return;
+  clearInterval(timerInterval);
+
+  score--;
+  history.push({drug: currentDrug.name, decision: "Rejected"});
+  document.getElementById("result").innerText = currentDrug.reject;
+
+  updateScore();
+  updateChart();
+  checkEnd();
+
+  setTimeout(newDrug, 2000);
+}
+
+/* TIMEOUT */
+function autoFail() {
+  score -= 2;
+  history.push({drug: currentDrug.name, decision: "No Decision"});
+  document.getElementById("result").innerText = "⚠️ No decision made. Audit flagged.";
+
+  updateScore();
+  updateChart();
+  checkEnd();
+
+  setTimeout(newDrug, 2000);
+}
+
+/* SCORE */
+function updateScore() {
+  document.getElementById("score").innerText = "Career Score: " + score;
+}
+
+/* CHART */
+function updateChart() {
+  ctx.clearRect(0, 0, 300, 150);
+
+  ctx.fillStyle = "#22c55e";
+  ctx.fillRect(0, 150 - score * 5, 50, score * 5);
+
+  ctx.fillStyle = "#06b6d4";
+  ctx.fillRect(60, 150 - history.length * 3, 50, history.length * 3);
+}
+
+/* ENDINGS */
+function checkEnd() {
+  if (score >= 5) {
+    endGame("🎉 PROMOTED: You are now Head of Questionable Approvals.");
+  }
+  else if (score <= -5) {
+    endGame("💀 FIRED: Your decisions raised too many questions.");
+  }
+  else if (history.length >= 8) {
+    auditMode();
+  }
+}
+
+function endGame(message) {
+  gameOver = true;
+  document.getElementById("result").innerText = message;
+}
+
+/* AUDIT MODE */
+function auditMode() {
+  gameOver = true;
+
+  let report = "🧑‍⚖️ FDA AUDIT REPORT:\n";
+
+  history.forEach(h => {
+    report += `- ${h.drug}: ${h.decision}\n`;
+  });
+
+  report += "\nConclusion: Highly suspicious behavior.";
+
+  document.getElementById("result").innerText = report;
+}
+
+/* DARK MODE UNLOCK */
+function checkDarkMode() {
+  if (score <= -3) {
+    document.body.style.background = "#050505";
+  }
+}
+
+setInterval(checkDarkMode, 2000);
+
+newDrug();
+
+</script>
+
+</body>
+</html>
